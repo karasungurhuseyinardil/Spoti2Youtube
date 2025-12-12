@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify to YouTube Playlist Transfer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Using FontAwesome for Icons (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <h1>Spotify <i class="fa-solid fa-arrow-right-arrow-left transfer-icon"></i> YouTube <span
+                    class="subtitle">Playlist Transfer</span></h1>
+            <div class="mode-toggle">
+                <button id="mode-spoti-yt" class="mode-btn active">Spotify to YouTube</button>
+                <button id="mode-yt-spoti" class="mode-btn">YouTube to Spotify</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Login Section -->
+            <section id="login-section" class="login-grid">
+                <!-- Spotify Card -->
+                <div class="login-card spotify-card">
+                    <div class="card-icon">
+                        <a href="https://open.spotify.com" target="_blank" class="icon-link">
+                            <i class="fa-brands fa-spotify"></i>
+                        </a>
+                    </div>
+                    <h2>Spotify</h2>
+                    <p>Connect your Spotify account.</p>
+                    <div class="btn-group">
+                        <button id="btn-spotify" class="btn btn-spotify">Login with Spotify</button>
+                        <button id="btn-disconnect-spotify" class="btn btn-disconnect hidden" title="Disconnect"><i
+                                class="fa-solid fa-power-off"></i></button>
+                    </div>
+                </div>
+
+                <!-- YouTube Card -->
+                <div class="login-card youtube-card">
+                    <div class="card-icon">
+                        <a href="https://www.youtube.com" target="_blank" class="icon-link">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                    <h2>YouTube</h2>
+                    <p>Connect your YouTube account.</p>
+                    <div class="btn-group">
+                        <button id="btn-youtube" class="btn btn-youtube" disabled>Login with YouTube</button>
+                        <button id="btn-disconnect-youtube" class="btn btn-disconnect hidden" title="Disconnect"><i
+                                class="fa-solid fa-power-off"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playlist Selection Section (Hidden initially) -->
+            <section id="playlist-section" class="playlist-section hidden">
+                <div class="section-header">
+                    <h2 id="playlist-header">Select Playlists</h2>
+                    <p>Choose the playlists you want to transfer</p>
+                </div>
+
+                <div class="playlist-grid" id="playlist-grid">
+                    <!-- Playlist items will be injected here by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Action Bar (Sticky Bottom) -->
+        <div id="action-bar" class="action-bar hidden">
+            <div class="action-content">
+                <div class="selection-info">
+                    <span id="selected-count">0 playlists selected</span>
+                    <div class="privacy-selector">
+                        <label>
+                            <input type="radio" name="privacy" value="private" checked> Private
+                        </label>
+                        <label>
+                            <input type="radio" name="privacy" value="public"> Public
+                        </label>
+                    </div>
+                </div>
+                <button id="btn-transfer" class="btn btn-transfer">Transfer to YouTube</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>Spoti2Youtube &copy; 2025. Made with <i class="fa-solid fa-heart" style="color: red;"></i> by Ardıl.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
